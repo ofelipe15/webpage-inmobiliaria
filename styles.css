@@ -1,0 +1,785 @@
+/* =========================
+   RESET BÁSICO
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   ESTILOS GENERALES
+========================= */
+body {
+  font-family: "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background-color: #266aad;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  padding: 16px 28px;
+  min-height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* =========================
+   LOGO
+========================= */
+.navbar img {
+  height: 60px;
+  display: block;
+}
+
+/* =========================
+   MENÚ
+========================= */
+.menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Links */
+.menu a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+    font-size: 20px;
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+
+  transition: color 0.25s ease;
+}
+
+/* Hover color */
+.menu a:hover {
+  color: #e0c007;
+}
+
+/* Subrayado animado */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #e0c007;
+  transition: width 0.25s ease;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* Estado activo */
+.menu a.active {
+  color: #e0c007;
+}
+
+.menu a.active::after {
+  width: 100%;
+}
+
+/* =========================
+   CTA (solo desktop)
+========================= */
+.menu .cta a {
+  background: #ffffff;
+  color: #266aad;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.menu .cta a::after {
+  display: none;
+}
+
+.menu .cta a:hover {
+  background: #e0c007;
+  color: #266aad;
+}
+
+/* =========================
+   HAMBURGUESA
+========================= */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  width: 32px;
+  height: 24px;
+
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Animación ☰ → ✕ */
+.hamburger.is-open span:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.is-open span:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* =========================
+   RESPONSIVE (HEADER)
+========================= */
+@media (max-width: 768px) {
+
+  /* Mostrar hamburguesa */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Navbar en fila (logo + burger) */
+  .navbar {
+    flex-direction: row;
+  }
+
+  /* Menú oculto por defecto */
+  .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #266aad;
+    padding: 20px 0;
+  }
+
+  /* Menú visible */
+  .menu.open {
+    display: flex;
+  }
+
+  .menu li {
+    text-align: center;
+  }
+
+  .menu a {
+    font-size: 18px;
+  }
+
+  /* CTA deja de ser botón en mobile */
+  .menu .cta a {
+    background: transparent;
+    color: #ffffff;
+    padding: 6px 0;
+    border-radius: 0;
+    font-weight: 500;
+  }
+
+  .menu .cta a:hover {
+    color: #e0c007;
+    background: transparent;
+  }
+
+  .menu .cta a::after {
+    display: block;
+  }
+
+  /* Ajuste subrayado */
+  .menu a::after {
+    bottom: -3px;
+  }
+}
+
+/* =========================
+   HERO SLIDER (DESLIZANTE)
+========================= */
+.hero {
+  width: 100%;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 85px); /* 85px = altura aprox del header */
+  min-height: 520px;
+  overflow: hidden;
+}
+
+/* Pista que se mueve */
+.slides-track {
+  height: 100%;
+  display: flex;
+  transition: transform 0.9s ease; /* <-- más suave; bajá a 0.6s si querés más rápido */
+  will-change: transform;
+}
+
+/* Cada slide ocupa toda la pantalla */
+.slide {
+  min-width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Overlay para mejorar lectura */
+.slide .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.slide .content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  color: #fff;
+}
+
+.slide h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.slide p {
+  font-size: clamp(16px, 1.6vw, 20px);
+  max-width: 620px;
+  opacity: 0.95;
+  margin-bottom: 18px;
+}
+
+/* Botón CTA del hero */
+.btn {
+  display: inline-block;
+  width: fit-content;
+  text-decoration: none;
+  background: #e0c007;
+  color: #1b1b1b;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 10px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+/* Flechas */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  font-size: 28px;
+  line-height: 0;
+  display: grid;
+  place-items: center;
+
+  transition: background 0.2s ease;
+}
+
+.nav:hover {
+  background: rgba(0,0,0,0.55);
+}
+
+.nav.prev { left: 18px; }
+.nav.next { right: 18px; }
+
+/* Dots */
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 3;
+
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.5);
+}
+
+.dot.active {
+  background: #e0c007;
+}
+
+/* Responsive (SLIDER) */
+@media (max-width: 768px) {
+  .slider {
+    height: calc(85vh - 85px);
+    min-height: 460px;
+  }
+
+  .nav.prev { left: 12px; }
+  .nav.next { right: 12px; }
+}
+
+
+/* =========================
+   FEATURED (carrusel cards)
+========================= */
+.featured {
+  padding: 70px 0;
+  background: #f6f8fb;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.featured-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.featured-header h2 {
+  font-size: clamp(22px, 2.2vw, 34px);
+  color: #1b1b1b;
+}
+
+.btn-outline {
+  text-decoration: none;
+  border: 2px solid #266aad;
+  color: #266aad;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: #e0c007;
+  color: #e0c007;
+  transform: translateY(-1px);
+}
+
+/* Track horizontal */
+.cards-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 280px;
+  gap: 18px;
+
+  overflow-x: auto;
+  padding: 10px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  /* look clean */
+  scrollbar-width: none;           /* Firefox */
+}
+.cards-track::-webkit-scrollbar {  /* Chrome */
+  display: none;
+}
+
+/* Card */
+.property-card {
+  scroll-snap-align: start;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.property-card a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.property-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+}
+
+/* Imagen */
+.card-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Badge */
+.badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(38,106,173,0.92);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.badge-gold {
+  background: rgba(224,192,7,0.92);
+  color: #1b1b1b;
+}
+
+/* Texto */
+.card-body {
+  padding: 14px 14px 16px;
+}
+
+.card-body h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #1b1b1b;
+}
+
+.meta {
+  font-size: 13px;
+  color: #4a4a4a;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 900;
+  color: #266aad;
+}
+
+/* Dots */
+.cards-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cards-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(38,106,173,0.35);
+}
+
+.cards-dots .dot.active {
+  background: #266aad;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .featured { padding: 52px 0; }
+  .container { padding: 0 18px; }
+  .cards-track { grid-auto-columns: 78vw; }
+  .card-image { height: 210px; }
+}
+
+.cards-track {
+  touch-action: pan-x;       /* prioriza desplazamiento horizontal */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cards-track, .property-card, .property-card * {
+  user-select: none;         /* evita seleccionar texto al arrastrar */
+}
+
+.property-card a {
+  -webkit-user-drag: none;   /* evita arrastrar el link/imagen */
+}
+
+/* =========================
+   DOTS DEL HERO
+========================= */
+.dots .hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.dots .hero-dot.active {
+  background: #e0c007;
+}
+
+/* =========================
+   DOTS DE PROPIEDADES
+========================= */
+.cards-dots .cards-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(38, 106, 173, 0.35);
+}
+
+.cards-dots .cards-dot.active {
+  background: #266aad;
+}
+
+/* =========================
+   ICONOS SOCIALES HEADER
+========================= */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social img {
+  width: 22px;
+  height: 22px;
+  display: block;
+  filter: brightness(0) invert(1); /* blanco */
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social a:hover img {
+  transform: translateY(-1px);
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .social {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   TASACIONES
+========================= */
+.appraisals {
+  padding: 90px 0;
+  background: #ffffff;
+}
+
+.appraisals-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 34px;
+  align-items: start;
+}
+
+.appraisals-info h2 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  margin-bottom: 10px;
+  color: #1b1b1b;
+}
+
+.appraisals-info .lead {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  max-width: 560px;
+  margin-bottom: 18px;
+}
+
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px 0;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 28px;
+  margin: 10px 0;
+  color: #333;
+}
+
+.checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #e0c007;
+  font-weight: 900;
+}
+
+.appraisals-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
+}
+
+/* Form */
+.appraisals-form {
+  background: #f6f8fb;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.appraisals-form h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #1b1b1b;
+}
+
+.appraisals-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.appraisals-form input,
+.appraisals-form select,
+.appraisals-form textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.15);
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.appraisals-form input:focus,
+.appraisals-form select:focus,
+.appraisals-form textarea:focus {
+  border-color: rgba(38,106,173,0.65);
+  box-shadow: 0 0 0 3px rgba(38,106,173,0.15);
+}
+
+.btn.full {
+  width: 100%;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+.form-note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .appraisals {
+    padding: 70px 0;
+  }
+
+  .appraisals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Imagen de la card */
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Badge sobre la imagen */
+.card-image .tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: #266aad;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* Variante destacada */
+.card-image .tag.gold {
+  background: #e0c007;
+  color: #1b1b1b;
+}

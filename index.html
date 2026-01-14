@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Olympo Propiedades</title>
+</head>
+<body>
+ <header>
+  <nav class="navbar">
+    <a href="#inicio" class="brand" aria-label="Ir al inicio">
+      <img src="images/logo-olympo.png" alt="Logo de la empresa">
+    </a>
+
+    <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#propiedades">Propiedades</a></li>
+      <li><a href="#tasaciones">Tasaciones</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <div class="social">
+  <a href="https://www.instagram.com/olympopropiedades/" target="_blank" aria-label="Instagram">
+    <img src="images/icon-instagram.svg" alt="Instagram">
+  </a>
+
+  <a href="https://wa.me/59894519042?text=Hola%20Olympo%20Propiedades,%20quiero%20consultar%20por%20una%20propiedad.
+" target="_blank" aria-label="WhatsApp">
+    <img src="images/icon-whatsapp.svg" alt="WhatsApp">
+  </a>
+</div>
+
+  </nav>
+</header>
+    
+<main>
+  <section class="hero" aria-label="Carrusel principal">
+  <div class="slider" id="heroSlider">
+
+    <div class="slides-track">
+      <article class="slide" style="background-image: url('images/slide1.jpg');">
+        <div class="overlay"></div>
+        <div class="content">
+          <h1>Compromiso, seriedad y confianza.</h1>
+          <p>Los valores que sostienen cada operación que emprendemos.</p>
+          <a class="btn" href="#propiedades">Ver propiedades</a>
+        </div>
+      </article>
+
+      <article class="slide" style="background-image: url('images/slide2.jpg');">
+        <div class="overlay"></div>
+        <div class="content">
+          <h1>Tasaciones profesionales</h1>
+          <p>Te acompañamos con datos y criterio de mercado.</p>
+          <a class="btn" href="#tasaciones">Solicitar tasación</a>
+        </div>
+      </article>
+
+      <article class="slide" style="background-image: url('images/slide3.jpg');">
+        <div class="overlay"></div>
+        <div class="content">
+          <h1>Inversiones con respaldo</h1>
+          <p>Oportunidades seleccionadas para comprar bien.</p>
+          <a class="btn" href="#contacto">Contactanos</a>
+        </div>
+      </article>
+    </div>
+
+    <button class="nav prev" aria-label="Anterior">‹</button>
+    <button class="nav next" aria-label="Siguiente">›</button>
+
+    <div class="dots" aria-label="Paginación del carrusel">
+      <button class="hero-dot active" aria-label="Ir a slide 1"></button>
+      <button class="hero-dot" aria-label="Ir a slide 2"></button>
+      <button class="hero-dot" aria-label="Ir a slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="propiedades">
+  <div class="container">
+    <div class="featured-header">
+      <h2>Explorá propiedades destacadas</h2>
+      <a class="btn-outline" href="#propiedades">Ver todas</a>
+    </div>
+
+    <div class="cards-track" id="cardsTrack">
+      <!-- Card 1 -->
+      <article class="property-card">
+        <a href="#">
+          <div class="card-image" style="background-image:url('images/p1.jpg');">
+            <img src="images/pocitos.png" alt="Apartamento en Pocitos">
+            <span class="badge">Venta</span>
+          </div>
+          <div class="card-body">
+            <h3>Apartamento en Pocitos</h3>
+            <p class="meta">2 dorm • 1 baño • 68 m²</p>
+            <p class="price">U$S 145.000</p>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="property-card">
+        <a href="#">
+          <div class="card-image" style="background-image:url('images/p2.jpg');">
+            <img src="images/carrasco.png" alt="Casa en Carrasco">
+
+            <span class="badge badge-gold">Destacada</span>
+          </div>
+          <div class="card-body">
+            <h3>Casa en Carrasco</h3>
+            <p class="meta">3 dorm • 2 baños • 140 m²</p>
+            <p class="price">U$S 320.000</p>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="property-card">
+        <a href="#">
+          <div class="card-image" style="background-image:url('images/p3.jpg');">
+             <img src="images/centro.png" alt="Monoambiente en Centro">
+
+            <span class="badge">Alquiler</span>
+          </div>
+          <div class="card-body">
+            <h3>Monoambiente en Centro</h3>
+            <p class="meta">1 amb • 1 baño • 34 m²</p>
+            <p class="price">U$S 590 / mes</p>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="property-card">
+        <a href="#">
+          <div class="card-image" style="background-image:url('images/p4.jpg');">
+             <img src="images/malvin.png" alt="Apartamento en Malvin">
+
+            <span class="badge">Venta</span>
+          </div>
+          <div class="card-body">
+            <h3>Apartamento en Malvín</h3>
+            <p class="meta">2 dorm • 2 baños • 85 m²</p>
+            <p class="price">U$S 189.000</p>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="property-card">
+        <a href="#">
+          <div class="card-image" style="background-image:url('images/p5.jpg');">
+             <img src="images/bellavista.png" alt="Terreno en Bella Vista">
+
+            <span class="badge">Venta</span>
+          </div>
+          <div class="card-body">
+            <h3>Terreno en Bella Vista</h3>
+            <p class="meta">Frente 12m • 360 m²</p>
+            <p class="price">U$S 98.000</p>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <div class="cards-dots" id="cardsDots" aria-label="Paginación de propiedades">
+      <button class="cards-dot active" aria-label="Página 1"></button>
+      <button class="cards-dot" aria-label="Página 2"></button>
+      <button class="cards-dot" aria-label="Página 3"></button>
+    </div>
+  </div>
+</section>
+
+<section class="appraisals" id="tasaciones">
+  <div class="container">
+    <div class="appraisals-grid">
+
+      <div class="appraisals-info">
+        <h2>Tasaciones</h2>
+        <p class="lead">
+          Determiná el valor real de tu propiedad con criterios de mercado y análisis comparativo.
+        </p>
+
+        <ul class="checks">
+          <li>Informe con rango de valor y respaldo de comparables</li>
+          <li>Visita y relevamiento (Montevideo y alrededores)</li>
+          <li>Entrega rápida y asesoramiento para vender mejor</li>
+        </ul>
+
+        <div class="appraisals-cta">
+          <a class="btn" href="#tasaciones-form">Solicitar tasación</a>
+          <a class="btn-outline" target="_blank"
+             href="https://wa.me/59894519042?text=Hola%20Olympo%20Propiedades,%20quiero%20solicitar%20una%20tasaci%C3%B3n.">
+            WhatsApp
+          </a>
+        </div>
+
+        <p class="note">* Sin compromiso. Respondemos dentro de 24 hs hábiles.</p>
+      </div>
+
+      <form class="appraisals-form" id="tasaciones-form">
+        <h3>Pedí tu tasación</h3>
+
+        <label>
+          Nombre
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </label>
+
+        <label>
+          Teléfono / WhatsApp
+          <input type="tel" name="telefono" placeholder="Ej: 099 123 456" required>
+        </label>
+
+        <label>
+          Zona / Barrio
+          <input type="text" name="zona" placeholder="Ej: Pocitos, Cordón..." required>
+        </label>
+
+        <label>
+          Tipo de propiedad
+          <select name="tipo" required>
+            <option value="" disabled selected>Seleccionar</option>
+            <option>Apartamento</option>
+            <option>Casa</option>
+            <option>Terreno</option>
+            <option>Local / Oficina</option>
+          </select>
+        </label>
+
+        <label>
+          Comentario (opcional)
+          <textarea name="mensaje" rows="4" placeholder="Metros, dormitorios, estado, etc."></textarea>
+        </label>
+
+        <button type="submit" class="btn full">Enviar</button>
+        <p class="form-note">Este formulario es visual por ahora. Luego lo conectamos a email/WhatsApp.</p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+</main>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
