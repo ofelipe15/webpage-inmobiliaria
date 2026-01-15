@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+   <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <title>Detalle | Olympo Propiedades</title>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand" aria-label="Ir al inicio">
+        <img src="images/logo-olympo.png" alt="Logo de la empresa">
+      </a>
+
+      <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="propiedades.html" class="active">Propiedades</a></li>
+        <li><a href="index.html#tasaciones">Tasaciones</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="property-detail">
+      <div class="container">
+        <a class="back-link" href="propiedades.html">← Volver a Propiedades</a>
+
+        <div id="detailWrap" class="detail-grid" hidden>
+          <div class="detail-media">
+            <img id="detailImage" src="" alt="">
+          </div>
+
+          <div class="detail-info">
+            <span id="detailBadge" class="tag"></span>
+            <h1 id="detailTitle"></h1>
+            <p id="detailPrice" class="detail-price"></p>
+
+            <div class="detail-meta" id="detailMeta"></div>
+
+            <h3>Descripción</h3>
+            <p id="detailDesc" class="detail-desc"></p>
+
+            <div class="detail-cta">
+              <a id="detailWpp" class="btn" target="_blank">Consultar por WhatsApp</a>
+              <a class="btn-outline" href="index.html#tasaciones">Solicitar tasación</a>
+            </div>
+          </div>
+        </div>
+
+        <p id="notFound" class="detail-notfound" hidden>
+          No encontramos esta propiedad. Volvé al listado.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="propiedad.js"></script>
+</body>
+</html>

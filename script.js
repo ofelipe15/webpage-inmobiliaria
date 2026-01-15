@@ -195,7 +195,7 @@ Comentario: ${mensajeExtra || "—"}
 
     const mensajeCodificado = encodeURIComponent(mensaje);
 
-    const numeroWhatsApp = "59894519042"; // <-- CAMBIÁ ESTE NÚMERO
+    const numeroWhatsApp = "59892158720"; // 
     const url = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
 
     window.open(url, "_blank");
