@@ -783,3 +783,496 @@ header {
   background: #e0c007;
   color: #1b1b1b;
 }
+
+
+.cards-track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+}
+
+.cards-track > * {
+  scroll-snap-align: start;
+}
+
+.cards-track,
+.cards-track * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* =========================
+   AJUSTE SCROLL PARA HEADER STICKY
+========================= */
+html {
+  scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   NOSOTROS
+========================= */
+.about {
+  padding: 90px 0;
+  background: #f6f8fb;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Texto */
+.about-text h2 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  margin-bottom: 12px;
+  color: #1b1b1b;
+}
+
+.about-text .lead {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+.about-text p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.about-values {
+  margin-top: 18px;
+  list-style: none;
+  padding: 0;
+}
+
+.about-values li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.about-values li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #e0c007;
+  font-weight: 900;
+}
+
+/* Stats */
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.stat {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.stat .number {
+  display: block;
+  font-size: 36px;
+  font-weight: 900;
+  color: #266aad;
+  margin-bottom: 4px;
+}
+
+.stat .label {
+  color: #555;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about {
+    padding: 70px 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sufijos de los contadores */
+.stat:nth-child(1) .number::after {
+  content: "+";
+}
+
+.stat:nth-child(3) .number::after {
+  content: "%";
+}
+
+/* =========================
+   CONTACTO
+========================= */
+.contact {
+  padding: 90px 0;
+  background: #ffffff;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 34px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  margin-bottom: 10px;
+  color: #1b1b1b;
+}
+
+.contact-info .lead {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+/* Cards de contacto */
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.contact-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #f6f8fb;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(38,106,173,0.35);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.cc-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #266aad;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.cc-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1b1b1b;
+  margin-bottom: 4px;
+}
+
+.cc-note {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Oficina + mapa */
+.office {
+  background: #f6f8fb;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,0.06);
+  margin-bottom: 14px;
+}
+
+.office h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #1b1b1b;
+}
+
+.office-line {
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.office-note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.map-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  display: block;
+}
+
+/* Form */
+.contact-form {
+  background: #f6f8fb;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.contact-form h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #1b1b1b;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.15);
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: rgba(38,106,173,0.65);
+  box-shadow: 0 0 0 3px rgba(38,106,173,0.15);
+}
+
+.form-note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contact {
+    padding: 70px 0;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-wrap iframe {
+    height: 240px;
+  }
+}
+/* =========================
+   PÁGINA PROPIEDADES
+========================= */
+.props-hero {
+  background: #f6f8fb;
+  padding: 60px 0 26px;
+}
+
+.props-hero h1 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  color: #1b1b1b;
+  margin-bottom: 8px;
+}
+
+.props-hero p {
+  color: #555;
+  line-height: 1.6;
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+
+.props-filters {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.props-filters input,
+.props-filters select {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.15);
+  font-family: inherit;
+  font-size: 14px;
+  background: #ffffff;
+  outline: none;
+}
+
+.props-filters input:focus,
+.props-filters select:focus {
+  border-color: rgba(38,106,173,0.65);
+  box-shadow: 0 0 0 3px rgba(38,106,173,0.15);
+}
+
+.props-list {
+  padding: 44px 0 90px;
+  background: #ffffff;
+}
+
+.props-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.props-empty {
+  margin-top: 18px;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .props-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .props-filters {
+    grid-template-columns: 1fr;
+  }
+  .props-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  background: #0f2f4f;
+  color: #ffffff;
+  padding: 70px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+  gap: 30px;
+}
+
+/* Marca */
+.footer-brand img {
+  height: 60px;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* Títulos */
+.footer h4 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #e0c007;
+}
+
+/* Navegación */
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-nav li {
+  margin-bottom: 8px;
+}
+
+.footer a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.9);
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: #e0c007;
+}
+
+/* Contacto */
+.footer-contact p {
+  margin-bottom: 10px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Redes */
+.footer-social .social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Bottom */
+.footer-bottom {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding-top: 56px;
+  }
+}

@@ -201,3 +201,81 @@ Comentario: ${mensajeExtra || "—"}
     window.open(url, "_blank");
   });
 }
+
+
+// ===== CONTADORES ANIMADOS (NOSOTROS) =====
+const counters = document.querySelectorAll(".number");
+
+const animateCounter = (counter) => {
+  const target = +counter.dataset.target;
+  const duration = 1200; // ms (ajustable)
+  const startTime = performance.now();
+
+  const update = (currentTime) => {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    const value = Math.floor(progress * target);
+    counter.textContent = value;
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      counter.textContent = target;
+    }
+  };
+
+  requestAnimationFrame(update);
+};
+
+// Observa cuando la sección entra en pantalla
+const aboutSection = document.querySelector("#nosotros");
+
+if (aboutSection) {
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          counters.forEach(counter => animateCounter(counter));
+          obs.disconnect(); // se ejecuta solo una vez
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  observer.observe(aboutSection);
+}
+
+// ===== CONTACTO → WHATSAPP =====
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nombre = contactForm.nombre.value.trim();
+    const telefono = contactForm.telefono.value.trim();
+    const motivo = contactForm.motivo.value;
+    const mensajeExtra = contactForm.mensaje.value.trim();
+
+    if (!nombre || !telefono || !motivo) {
+      alert("Por favor completá Nombre, Teléfono y Motivo.");
+      return;
+    }
+
+    const mensaje = `
+Hola Olympo Propiedades, quiero hacer una consulta.
+
+Nombre: ${nombre}
+Teléfono: ${telefono}
+Motivo: ${motivo}
+Mensaje: ${mensajeExtra || "—"}
+    `.trim();
+
+    const numeroWhatsApp = "59899123456"; // <-- CAMBIÁ ESTE NÚMERO
+    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, "_blank");
+  });
+}

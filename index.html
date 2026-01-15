@@ -12,7 +12,7 @@
 <body>
  <header>
   <nav class="navbar">
-    <a href="#inicio" class="brand" aria-label="Ir al inicio">
+    <a href="#" class="brand" aria-label="Ir al inicio">
       <img src="images/logo-olympo.png" alt="Logo de la empresa">
     </a>
 
@@ -23,7 +23,7 @@
     </button>
 
     <ul class="menu">
-      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#">Inicio</a></li>
       <li><a href="#propiedades">Propiedades</a></li>
       <li><a href="#tasaciones">Tasaciones</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
@@ -92,13 +92,13 @@
   <div class="container">
     <div class="featured-header">
       <h2>Explorá propiedades destacadas</h2>
-      <a class="btn-outline" href="#propiedades">Ver todas</a>
+      <a class="btn-outline" href="propiedades.html">Ver todas</a>
     </div>
 
     <div class="cards-track" id="cardsTrack">
       <!-- Card 1 -->
       <article class="property-card">
-        <a href="#">
+        <a href="javascript:void(0)">
           <div class="card-image" style="background-image:url('images/p1.jpg');">
             <img src="images/pocitos.png" alt="Apartamento en Pocitos">
             <span class="badge">Venta</span>
@@ -113,7 +113,7 @@
 
       <!-- Card 2 -->
       <article class="property-card">
-        <a href="#">
+        <a href="javascript:void(0)">
           <div class="card-image" style="background-image:url('images/p2.jpg');">
             <img src="images/carrasco.png" alt="Casa en Carrasco">
 
@@ -129,7 +129,7 @@
 
       <!-- Card 3 -->
       <article class="property-card">
-        <a href="#">
+        <a href="javascript:void(0)">
           <div class="card-image" style="background-image:url('images/p3.jpg');">
              <img src="images/centro.png" alt="Monoambiente en Centro">
 
@@ -145,7 +145,7 @@
 
       <!-- Card 4 -->
       <article class="property-card">
-        <a href="#">
+        <a href="javascript:void(0)">
           <div class="card-image" style="background-image:url('images/p4.jpg');">
              <img src="images/malvin.png" alt="Apartamento en Malvin">
 
@@ -161,7 +161,7 @@
 
       <!-- Card 5 -->
       <article class="property-card">
-        <a href="#">
+        <a href="javascript:void(0)">
           <div class="card-image" style="background-image:url('images/p5.jpg');">
              <img src="images/bellavista.png" alt="Terreno en Bella Vista">
 
@@ -253,7 +253,147 @@
   </div>
 </section>
 
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
 
+      <div class="about-text">
+        <h2>Nosotros</h2>
+
+        <p class="lead">
+          En <strong>Olympo Propiedades</strong> acompañamos operaciones inmobiliarias
+          con criterio, profesionalismo y una mirada real del mercado.
+        </p>
+
+        <p>
+          Contamos con <strong>más de 16 años de experiencia</strong> en el sector,
+          trabajando en compra, venta, alquiler y tasaciones de propiedades,
+          con especial foco en Montevideo y su área metropolitana.
+        </p>
+
+        <p>
+          Nuestro enfoque combina análisis comparativo, conocimiento territorial
+          y asesoramiento personalizado, para que cada decisión se tome con
+          información clara y respaldo técnico.
+        </p>
+
+        <ul class="about-values">
+          <li>Compromiso y seriedad en cada operación</li>
+          <li>Transparencia y acompañamiento de principio a fin</li>
+          <li>Estrategias reales para vender y comprar mejor</li>
+        </ul>
+      </div>
+
+      <div class="about-stats">
+        <div class="stat">
+<span class="number" data-target="16">0</span>
+          <span class="label">Años de experiencia</span>
+        </div>
+        <div class="stat">
+<span class="number" data-target="507">0</span>
+          <span class="label">Operaciones asesoradas</span>
+        </div>
+        <div class="stat">
+<span class="number" data-target="100">0</span>
+          <span class="label">Enfoque personalizado</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="contact-info">
+        <h2>Contacto</h2>
+        <p class="lead">
+          Contanos qué necesitás y te respondemos a la brevedad.
+        </p>
+
+        <div class="contact-cards">
+          <a class="contact-card" target="_blank"
+             href="https://wa.me/59899123456?text=Hola%20Olympo%20Propiedades,%20quisiera%20hacer%20una%20consulta.">
+            <div class="cc-title">WhatsApp</div>
+            <div class="cc-value">+598 94 519 042</div>
+            <div class="cc-note">Respuesta rápida</div>
+          </a>
+
+          <a class="contact-card" href="tel:+59899123456">
+            <div class="cc-title">Teléfono</div>
+            <div class="cc-value">+598 94 519 042</div>
+            <div class="cc-note">Lun–Vie 9 a 18</div>
+          </a>
+
+          <a class="contact-card" href="mailto:olympopropiedades@gmail.com">
+            <div class="cc-title">Email</div>
+            <div class="cc-value">olympopropiedades@gmail.com</div>
+            <div class="cc-note">Consultas y tasaciones</div>
+          </a>
+        </div>
+
+        <div class="office">
+          <h3>Oficina</h3>
+          <p class="office-line"><strong>More Buceo</strong></p>
+          <p class="office-line">Montevideo, Uruguay</p>
+          <p class="office-note">* Coordiná tu visita previamente por WhatsApp.</p>
+        </div>
+
+        <div class="map-wrap" aria-label="Mapa de ubicación">
+          <iframe
+            title="Mapa More Buceo, Montevideo"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=More%20Buceo%20Montevideo%20Uruguay&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="contact-form" id="contact-form">
+        <h3>Escribinos</h3>
+
+        <label>
+          Nombre
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </label>
+
+        <label>
+          WhatsApp / Teléfono
+          <input type="tel" name="telefono" placeholder="Ej: 099 123 456" required>
+        </label>
+
+        <label>
+          Motivo
+          <select name="motivo" required>
+            <option value="" disabled selected>Seleccionar</option>
+            <option>Comprar</option>
+            <option>Vender</option>
+            <option>Alquilar</option>
+            <option>Tasación</option>
+            <option>Inversión</option>
+            <option>Otro</option>
+          </select>
+        </label>
+
+        <label>
+          Mensaje (opcional)
+          <textarea name="mensaje" rows="5" placeholder="Contanos zona, presupuesto, tipo de propiedad, etc."></textarea>
+        </label>
+
+        <button type="submit" class="btn full">Enviar por WhatsApp</button>
+
+        <p class="form-note">
+          Respondemos dentro de 24 hs hábiles.
+        </p>
+      </form>
+
+    </div>
+  </div>
+</section>
 
 
 
@@ -265,6 +405,82 @@
 
 
 
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Marca -->
+      <div class="footer-brand">
+        <img src="images/logo-olympo.png" alt="Olympo Propiedades">
+        <p>
+          Asesoramiento inmobiliario con criterio, experiencia y conocimiento real del mercado.
+        </p>
+      </div>
+
+      <!-- Navegación -->
+      <div class="footer-nav">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="propiedades.html">Propiedades</a></li>
+          <li><a href="#tasaciones">Tasaciones</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p>
+          <strong>WhatsApp:</strong><br>
+          <a target="_blank"
+             href="https://wa.me/59899123456?text=Hola%20Olympo%20Propiedades,%20quisiera%20hacer%20una%20consulta.">
+            +598 94 519 042
+          </a>
+        </p>
+        <p>
+          <strong>Email:</strong><br>
+          <a href="mailto:olympopropiedades@gmail.com">
+            olympopropiedades@gmail.com
+          </a>
+        </p>
+        <p>
+          <strong>Oficina:</strong><br>
+          More Buceo – Montevideo
+        </p>
+      </div>
+
+      <!-- Redes -->
+      <div class="footer-social">
+        <h4>Seguinos</h4>
+        <div class="social-links">
+          <a target="_blank" aria-label="Instagram" href="https://www.instagram.com/TU_USUARIO">
+            Instagram
+          </a>
+          <a target="_blank" aria-label="WhatsApp"
+             href="https://wa.me/59894519042?text=Hola%20Olympo%20Propiedades">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Olympo Propiedades. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
 <script src="script.js"></script>
+
 </body>
 </html>

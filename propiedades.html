@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Propiedades | Olympo Propiedades</title>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand" aria-label="Ir al inicio">
+        <img src="images/logo-olympo.png" alt="Logo de la empresa">
+      </a>
+
+      <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="propiedades.html" class="active">Propiedades</a></li>
+        <li><a href="index.html#tasaciones">Tasaciones</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="props-hero">
+      <div class="container">
+        <h1>Propiedades</h1>
+        <p>Explorá nuestro catálogo. Podés buscar por zona y filtrar por tipo y operación.</p>
+
+        <div class="props-filters">
+          <input id="searchInput" type="text" placeholder="Buscar por zona, barrio o título..." />
+
+          <select id="opSelect">
+            <option value="all">Operación: todas</option>
+            <option value="venta">Venta</option>
+            <option value="alquiler">Alquiler</option>
+          </select>
+
+          <select id="typeSelect">
+            <option value="all">Tipo: todos</option>
+            <option value="apartamento">Apartamento</option>
+            <option value="casa">Casa</option>
+            <option value="terreno">Terreno</option>
+            <option value="local">Local / Oficina</option>
+          </select>
+
+          <button id="clearBtn" class="btn-outline" type="button">Limpiar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="props-list">
+      <div class="container">
+        <div class="props-grid" id="propsGrid">
+
+          <!-- CARD -->
+          <article class="property-card"
+            data-op="venta"
+            data-type="apartamento"
+            data-tags="pocitos apartamento 2 dorm 68">
+            <div class="card-image">
+              <img src="images/pocitos.png" alt="Apartamento en Pocitos">
+              <span class="tag">Venta</span>
+            </div>
+            <div class="card-content">
+              <h3>Apartamento en Pocitos</h3>
+              <p class="details">2 dorm · 1 baño · 68 m²</p>
+              <p class="price">U$S 145.000</p>
+              <a href="javascript:void(0)" class="card-btn">Ver detalle</a>
+            </div>
+          </article>
+
+          <article class="property-card"
+            data-op="venta"
+            data-type="casa"
+            data-tags="carrasco casa 3 dorm 140">
+            <div class="card-image">
+              <img src="images/carrasco.png" alt="Casa en Carrasco">
+              <span class="tag gold">Destacada</span>
+            </div>
+            <div class="card-content">
+              <h3>Casa en Carrasco</h3>
+              <p class="details">3 dorm · 2 baños · 140 m²</p>
+              <p class="price">U$S 320.000</p>
+              <a href="javascript:void(0)" class="card-btn">Ver detalle</a>
+            </div>
+          </article>
+
+          <article class="property-card"
+            data-op="alquiler"
+            data-type="apartamento"
+            data-tags="centro alquiler apartamento 1 dorm 45">
+            <div class="card-image">
+              <img src="images/centro.png" alt="Apartamento en Centro">
+              <span class="tag">Alquiler</span>
+            </div>
+            <div class="card-content">
+              <h3>Apartamento en Centro</h3>
+              <p class="details">1 dorm · 1 baño · 45 m²</p>
+              <p class="price">U$S 590 / mes</p>
+              <a href="javascript:void(0)" class="card-btn">Ver detalle</a>
+            </div>
+          </article>
+
+          <!-- Agregá más cards copiando y cambiando data-op / data-type / data-tags -->
+
+        </div>
+
+        <p class="props-empty" id="emptyMsg" hidden>
+          No encontramos resultados con esos filtros.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="propiedades.js"></script>
+</body>
+</html>
